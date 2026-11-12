@@ -10,67 +10,60 @@
 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"> <!-- added this cause 4.7 was not showing icons -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css"> <!-- for more icons -->
 <style>
+
+/* CHANGE ONLY THIS VALUE TO RECOLOR THE WEBSITE */
 :root {
-  color-scheme: light dark;
+  --primary-color: #aa00ff;
+
+  /* Shared theme colors derived from the primary color */
+  --link: var(--primary-color);
+  --nav-bg: var(--primary-color);
+  --nav-text: #ffffff;
+  --button-text: var(--primary-color);
+  --button-hover-bg: var(--primary-color);
+  --button-hover-text: #ffffff;
+
+  /* Light appearance */
+  color-scheme: light;
   --page-bg: #f1f1f1;
   --surface-bg: #ffffff;
   --text: #111111;
   --muted-text: #757575;
-  --link: #3f51b5;
   --border: #dddddd;
-  --nav-bg: #3f51b5;
-  --nav-text: #ffffff;
   --button-bg: #ffffff;
-  --button-text: #3f51b5;
-  --button-hover-bg: #3f51b5;
-  --button-hover-text: #ffffff;
 }
 
+/* Automatic dark appearance unless the visitor has selected a theme */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
+    color-scheme: dark;
     --page-bg: #121212;
     --surface-bg: #1e1e1e;
     --text: #e8e8e8;
     --muted-text: #b0b0b0;
-    --link: #9aa8ff;
     --border: #444444;
-    --nav-bg: #303f9f;
-    --nav-text: #ffffff;
     --button-bg: #252525;
-    --button-text: #b7c0ff;
-    --button-hover-bg: #3f51b5;
-    --button-hover-text: #ffffff;
+    --link: color-mix(in srgb, var(--primary-color) 40%, white);
+    --button-text: var(--link);
+    --nav-bg: color-mix(in srgb, var(--primary-color) 75%, black);
   }
 }
 
 :root[data-theme="light"] {
-  --page-bg: #f1f1f1;
-  --surface-bg: #ffffff;
-  --text: #111111;
-  --muted-text: #757575;
-  --link: #3f51b5;
-  --border: #dddddd;
-  --nav-bg: #3f51b5;
-  --nav-text: #ffffff;
-  --button-bg: #ffffff;
-  --button-text: #3f51b5;
-  --button-hover-bg: #3f51b5;
-  --button-hover-text: #ffffff;
+  color-scheme: light;
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --page-bg: #121212;
   --surface-bg: #1e1e1e;
   --text: #e8e8e8;
   --muted-text: #b0b0b0;
-  --link: #9aa8ff;
   --border: #444444;
-  --nav-bg: #303f9f;
-  --nav-text: #ffffff;
   --button-bg: #252525;
-  --button-text: #b7c0ff;
-  --button-hover-bg: #3f51b5;
-  --button-hover-text: #ffffff;
+  --link: color-mix(in srgb, var(--primary-color) 40%, white);
+  --button-text: var(--link);
+  --nav-bg: color-mix(in srgb, var(--primary-color) 75%, black);
 }
 
 html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif, size=9}
@@ -89,12 +82,34 @@ body, .w3-light-grey {
 .w3-text-black { color: var(--text) !important; }
 .w3-text-grey { color: var(--muted-text) !important; }
 .w3-text-indigo { color: var(--link) !important; }
+.w3-border-indigo { border-color: var(--primary-color) !important; }
 
-a { color: var(--link); }
+/* Text links: readable underlines rather than primary-colored text. */
+a:not(.w3-button) {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a:not(.w3-button):hover {
+  color: var(--link);
+}
+/* Keep the sidebar social icons in the theme color. */
+a .w3-text-indigo {
+  color: var(--link) !important;
+}
+/* Navigation and resource/publication buttons stay button-like. */
+a.w3-button {
+  text-decoration: none;
+}
 
 .w3-indigo {
   background-color: var(--nav-bg) !important;
   color: var(--nav-text) !important;
+}
+.w3-indigo.w3-button:hover {
+  background-color: var(--surface-bg) !important;
+  color: var(--primary-color) !important;
 }
 
 .w3-ul li {
