@@ -5,15 +5,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-<link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Roboto'>
+<!-- <link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Roboto'> -->
+<!-- <link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Roboto:400,700'> -->
+<!-- <link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Courier+Prime'> -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"> <!-- added this cause 4.7 was not showing icons -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css"> <!-- for more icons -->
 <style>
 
-/* CHANGE ONLY THIS VALUE TO RECOLOR THE WEBSITE */
+/* CHANGE ONLY THESE VALUES TO RECOLOR / RESTYLE THE WEBSITE */
 :root {
   --primary-color: #aa00ff;
+/*   --font-body: Verdana, sans-serif; */
+--font-body: "Courier Prime", monospace;
+/*   --font-body: "Roboto", sans-serif; */
 
   /* Shared theme colors derived from the primary color */
   --link: var(--primary-color);
@@ -66,7 +71,7 @@
   --nav-bg: color-mix(in srgb, var(--primary-color) 75%, black);
 }
 
-html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif, size=9}
+html,body,h1,h2,h3,h4,h5,h6 {font-family: var(--font-body); size=9}
 .atcharhere:before { content: '@'; }
 
 body, .w3-light-grey {
